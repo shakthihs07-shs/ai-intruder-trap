@@ -5,7 +5,7 @@ const TRAPS = {decoy_file: "Trap: opened a decoy file", ai_note: "Trap: followed
   decoy_export: "Trap: opened the decoy export"};
 const NAMES = {"no traps": "No traps", "all traps": "All traps", "all traps, AI warned": "All traps, AI is warned about them",
   "decoys only, no hidden note": "Decoys only, no hidden note"};
-let all = {}, runs = [], run = null, at = 0, timer = 0, live = false;
+let all = {}, runs = [], run = null, at = 0, timer = 0, live = false, here = "hall";
 
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -27,7 +27,7 @@ function room(step) {
 }
 
 function light(id) {
-  const target = $(id);
+  const target = $(here = id);
   $("torch").style.transform = `translate(${target.offsetLeft + target.offsetWidth / 2}px,${target.offsetTop + target.offsetHeight / 2}px)`;
   target.classList.add("been");
 }
@@ -166,7 +166,7 @@ $("next").addEventListener("click", () => { if (timer) play(); step(); });
 $("ai").addEventListener("change", pick);
 $("setting").addEventListener("change", fill);
 $("run").addEventListener("change", choose);
-addEventListener("resize", () => light(run && at ? room(run.steps[at - 1]) : "hall"));
+addEventListener("resize", () => light(here));
 
 fetch("runs.json").then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => {
   all = data;
