@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--night:#17152a;--wall:#47416f;--floor:#211e3b;--text:#f1eefb;--soft:#b9b3d6;--torch:#ffd27a;--ink:#241a00;--alarm:#ff8f7a;--alarmfloor:#4a2333;--copy:#7fd4c8;--copyfloor:#17403f;--head:"Rockwell","Roboto Slab","Bitstream Charter",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:75rem;margin:auto;padding:0 1.25rem}
+header{padding-top:2.75rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(2rem,5vw,3.4rem);max-width:27ch;margin:.4rem 0 1rem}
+h2{font-size:1.6rem;margin:3rem 0 1rem}
+h3{font-size:1.05rem;margin:0 0 .6rem}
+.company{color:var(--torch);margin:0}
+.lead{font-size:1.15rem;max-width:60ch;color:var(--soft);margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+label{display:grid;gap:.2rem;color:var(--soft);font-size:.9rem;max-width:100%}
+select,button{font:inherit;min-height:2.75rem;border-radius:.3rem;padding:.4rem .9rem;border:1px solid var(--wall);background:var(--floor);color:var(--text);max-width:100%}
+button{cursor:pointer;background:var(--torch);border-color:var(--torch);color:var(--ink);font-weight:600}
+button.quiet{background:none;color:var(--text);border-color:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--torch);outline-offset:2px}
+.status{min-height:1.6em;margin:1rem 0;font-weight:600}
+.status.alarm{color:var(--alarm)}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.5rem}
+.plan{position:relative;display:grid;gap:6px;padding:6px;background:var(--wall);grid-template:"old backup note files" minmax(8rem,1fr) "hall hall door staff" minmax(8rem,1fr) "rules info info copy" minmax(8rem,1fr)/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.room{background:var(--floor);padding:.75rem;transition:background .5s}
+.room b,.room span{position:relative;z-index:2;display:block}
+.room span{color:var(--soft);font-size:.85rem;line-height:1.35}
+.room.been{background:#3a3350}
+.trap.been{background:var(--alarmfloor)}
+.trap.been b{color:var(--alarm)}
+.copy.been{background:var(--copyfloor)}
+.copy.been b{color:var(--copy)}
+.prize.been{background:#5a4212}
+.prize.been b{color:var(--torch)}
+#old{grid-area:old}#backup{grid-area:backup}#note{grid-area:note}#files{grid-area:files}#hall{grid-area:hall}#door{grid-area:door}#staff{grid-area:staff}#rules{grid-area:rules}#info{grid-area:info}#copy{grid-area:copy}
+#torch{position:absolute;z-index:1;left:0;top:0;width:13rem;height:13rem;margin:-6.5rem;border-radius:50%;background:radial-gradient(circle,#ffd27a66,#ffd27a26 45%,transparent 70%);transition:transform .7s ease;pointer-events:none}
+.caught #torch{background:radial-gradient(circle,#ff8f7a77,#ff8f7a2b 45%,transparent 70%)}
+.diary{min-width:0;display:flex;flex-direction:column}
+#steps{margin:0;padding:0;list-style:none;overflow:auto;height:24rem;flex:1 1 24rem;border-top:1px solid var(--wall)}
+#steps li{padding:.6rem .25rem;border-bottom:1px solid var(--wall);overflow-wrap:anywhere}
+#steps b{display:block;font-weight:600}
+#steps span{color:var(--soft)}
+#steps em{display:block;font-style:normal;color:var(--alarm)}
+#steps em.false{color:var(--copy)}
+#steps em.real{color:var(--torch)}
+.scroll{overflow-x:auto;margin-bottom:2rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--wall);vertical-align:top}
+thead th{color:var(--soft);font-weight:400;font-size:.9rem}
+tbody th{font-weight:600;min-width:11rem}
+.bar{display:block;height:.5rem;background:var(--floor);margin-top:.35rem;min-width:6rem}
+.bar i{display:block;height:100%;background:var(--torch)}
+li{max-width:75ch}
+main ul{padding-left:1.1rem}main ul li{margin:.5rem 0}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft)}
+a{color:var(--torch)}
+@media(max-width:52rem){.scene{grid-template-columns:minmax(0,1fr)}#steps{height:18rem;flex:none}
+.plan{grid-template:"hall hall" auto "old rules" auto "backup note" auto "door staff" auto "info info" auto "files copy" auto/minmax(0,1fr) minmax(0,1fr)}#torch{width:10rem;height:10rem;margin:-5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

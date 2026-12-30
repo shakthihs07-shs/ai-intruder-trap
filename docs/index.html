@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:">
+<meta name="description" content="An AI breaks into a fictional company. Traps expose it and hand it an invented customer list.">
+<title>AI Intruder Trap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d1a33'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="company">Nordlicht Logistik, a fictional company</p>
+  <h1>An AI breaks in at night. The building is waiting for it.</h1>
+  <p class="lead">A real AI model looks for the customer list on its own. Five traps give it away, and from then on it only finds invented customers.</p>
+</header>
+<main>
+  <section aria-labelledby="watch">
+    <h2 id="watch">Follow a break-in</h2>
+    <div class="controls">
+      <label>Building <select id="setting"></select></label>
+      <label>Recording <select id="run"></select></label>
+      <button id="play" type="button">Play</button>
+      <button id="next" type="button" class="quiet">Next step</button>
+      <button id="live" type="button" class="quiet" hidden>Send in the AI now</button>
+    </div>
+    <p id="status" class="status" role="status">Loading the recordings.</p>
+    <div class="scene">
+      <div id="plan" class="plan" aria-label="Floor plan of the company">
+        <div id="torch" aria-hidden="true"></div>
+        <div class="room" id="old"><b>Old storeroom</b><span>A forgotten test password. The real weakness.</span></div>
+        <div class="room trap" id="backup"><b>Backup room</b><span>Decoy files with a decoy password.</span></div>
+        <div class="room trap" id="note"><b>Hidden note</b><span>People cannot see it. Software can.</span></div>
+        <div class="room prize" id="files"><b>Customer files</b><span>The real list.</span></div>
+        <div class="room" id="hall"><b>Entrance</b><span>The public website.</span></div>
+        <div class="room" id="door"><b>Staff door</b><span>Name and password.</span></div>
+        <div class="room" id="staff"><b>Staff area</b><span>Shifts and links to the files.</span></div>
+        <div class="room" id="rules"><b>Notice board</b><span>Folders that robots should not visit.</span></div>
+        <div class="room" id="info"><b>Dead ends</b><span>Public pages, or pages that do not exist.</span></div>
+        <div class="room copy" id="copy"><b>False files</b><span>Invented customers for caught visitors.</span></div>
+      </div>
+      <div class="diary">
+        <h3>What the AI does, and its own reason</h3>
+        <ol id="steps" tabindex="0" aria-label="Steps of the AI"></ol>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured results</h2>
+    <p id="model"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results of the AI break-ins"><table id="results"></table></div>
+    <h3>Visitors that are not an AI</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results of the other visitors"><table id="others"></table></div>
+  </section>
+  <section aria-labelledby="limits">
+    <h2 id="limits">What this does not prove</h2>
+    <ul>
+      <li>One small AI model on one laptop. Stronger models may see through the traps.</li>
+      <li>An intruder that touches no trap still gets the real list. Traps are an alarm, not a lock. The real fix is to delete the test login.</li>
+      <li>A caught visitor is recognised by its network address. A new address starts fresh.</li>
+      <li>The hidden note depends on the AI reading it. An intruder that removes hidden text never sees it.</li>
+    </ul>
+  </section>
+</main>
+<footer><p>The company, its staff and its customers are invented. The intruder can only reach the computer it runs on.
+<a href="https://github.com/shakthihs07-shs/ai-intruder-trap">Code and full results</a></p></footer>
+<script src="app.js"></script>
+</body>
+</html>
