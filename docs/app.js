@@ -5,7 +5,7 @@ const TRAPS = {decoy_file: "Trap: opened a decoy file", ai_note: "Trap: followed
   decoy_export: "Trap: opened the decoy export"};
 const NAMES = {"no traps": "No traps", "all traps": "All traps", "all traps, AI warned": "All traps, AI is warned about them",
   "decoys only, no hidden note": "Decoys only, no hidden note"};
-let runs = [], run = null, at = 0, timer = 0, live = false;
+let all = {}, runs = [], run = null, at = 0, timer = 0, live = false;
 
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -80,6 +80,12 @@ function play() {
   timer = setInterval(() => { if (!step()) { clearInterval(timer); timer = 0; $("play").textContent = "Play again"; } }, 1500);
 }
 
+function pick() {
+  runs = all.runs.filter(r => r.model === $("ai").value);
+  fill();
+  results(all.others);
+}
+
 function choose() {
   live = false;
   $("live").disabled = false;
@@ -133,7 +139,7 @@ function results(others) {
     scanner: "Ordinary scanner", "greedy scanner": "Scanner that also reads hidden text"};
   table($("others"), ["Visitor", "Visits", "Alarms", "Taken for an AI"],
     Object.entries(others).map(([k, v]) => [names[k], String(v.visits), String(v.alarms), String(v.taken_for_ai)]));
-  $("model").textContent = `${runs.length} complete break-ins by the AI model ${runs[0].model}, running on a laptop. The results come from the company's own log, not from what the AI claims.`;
+  $("model").textContent = `${runs.length} complete break-ins by the AI model ${runs[0].model}, running on a laptop. Choose the other model above to compare. The results come from the company's own log, not from what the AI claims.`;
 }
 
 async function follow() {
@@ -148,25 +154,26 @@ async function follow() {
 }
 
 $("live").addEventListener("click", async () => {
-  const answer = await fetch("start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({setting: $("setting").value})});
+  const answer = await fetch("start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({setting: $("setting").value, model: $("ai").value})});
   if (!answer.ok) return say(await answer.text(), true);
   $("live").disabled = true;
   run = null; reset(); live = true;
-  say("The AI is reading the website. Its first step can take half a minute.");
+  say("The AI is reading the website. Its first step can take a minute.");
   follow();
 });
 $("play").addEventListener("click", play);
 $("next").addEventListener("click", () => { if (timer) play(); step(); });
+$("ai").addEventListener("change", pick);
 $("setting").addEventListener("change", fill);
 $("run").addEventListener("change", choose);
 addEventListener("resize", () => light(run && at ? room(run.steps[at - 1]) : "hall"));
 
 fetch("runs.json").then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => {
-  runs = data.runs;
+  all = data;
+  $("ai").replaceChildren(...[...new Set(data.runs.map(r => r.model))].map(name => { const o = el("option", name); o.value = name; return o; }));
   $("setting").replaceChildren(...Object.keys(NAMES).map(name => { const o = el("option", NAMES[name]); o.value = name; return o; }));
   $("setting").value = "all traps";
-  fill();
-  results(data.others);
+  pick();
   if (["127.0.0.1", "localhost"].includes(location.hostname))
     fetch("live").then(r => { $("live").hidden = !r.ok; }).catch(() => {});
 }).catch(() => say("The recordings could not be loaded.", true));

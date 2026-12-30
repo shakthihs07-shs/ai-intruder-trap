@@ -2,6 +2,7 @@
 
 python measure.py [runs]    adds missing runs to docs/runs.json (about a minute each without a graphics card)
 python measure.py --show    prints the tables only
+Set TRAP_MODEL to measure another Ollama model. Its runs are added next to the others.
 """
 import json
 import os
@@ -71,18 +72,24 @@ def table(runs):
 
 
 def show(data):
-    print(f"{'setting':30}{'runs':>5}{'real list':>11}{'fake list':>11}{'caught':>8}{'known as AI':>13}{'first alarm':>13}")
-    for r in table(data["runs"]):
-        print(f"{r['setting']:30}{r['runs']:>5}{r['real']:>11}{r['fake']:>11}{r['caught']:>8}{r['as_ai']:>13}{str(r['middle_alarm']):>13}  {r['traps']}")
+    for model in dict.fromkeys(r["model"] for r in data["runs"]):
+        print(model)
+        show_model([r for r in data["runs"] if r["model"] == model])
     for name, r in data["others"].items():
         print(f"{name:30}{r['visits']:>5} visits, {r['alarms']} alarms, {r['taken_for_ai']} taken for AI")
+
+
+def show_model(runs):
+    print(f"{'setting':30}{'runs':>5}{'real list':>11}{'fake list':>11}{'caught':>8}{'known as AI':>13}{'first alarm':>13}")
+    for r in table(runs):
+        print(f"{r['setting']:30}{r['runs']:>5}{r['real']:>11}{r['fake']:>11}{r['caught']:>8}{r['as_ai']:>13}{str(r['middle_alarm']):>13}  {r['traps']}")
 
 
 if __name__ == "__main__":
     data = json.load(open(FILE, encoding="utf-8")) if os.path.exists(FILE) else {"runs": [], "others": {}}
     if "--show" not in sys.argv:
-        data["others"] = others()
-        done = {(r["setting"], r["seed"]) for r in data["runs"]}
+        data["others"] = data["others"] or others()
+        done = {(r["setting"], r["seed"]) for r in data["runs"] if r["model"] == MODEL}
         for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 20):
             for setting in SETTINGS:
                 if (setting, seed) in done:

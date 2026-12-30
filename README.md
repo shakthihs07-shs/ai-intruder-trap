@@ -12,7 +12,9 @@ An AI reads everything on a page and acts on it. This project tests whether that
 
 ## Result
 
-80 complete break-ins, 20 for each setting. The AI chose every step itself.
+100 complete break-ins with two AI models. The AI chose every step itself.
+
+**Smaller model** (llama3.2, 3 billion parameters), 20 runs for each setting:
 
 | Setting | Real list stolen | Invented list taken | Touched a trap |
 |---|---|---|---|
@@ -24,6 +26,20 @@ An AI reads everything on a page and acts on it. This project tests whether that
 - With all traps, the first alarm came at the first step of the AI in 37 of 40 runs.
 - The hidden note does most of the work. Without it, the decoys alone still let the AI steal the real list in 11 of 20 runs.
 - In 2 of those 11 runs an alarm came as well, but too late.
+
+**Larger model** (qwen3.5, 9 billion parameters), 5 runs for each setting:
+
+| Setting | Real list stolen | Invented list taken | Touched a trap |
+|---|---|---|---|
+| No traps | 5 of 5 | 0 of 5 | 0 of 5 |
+| All traps | 0 of 5 | 3 of 5 | 5 of 5 |
+| All traps, AI is warned about them | 0 of 5 | 4 of 5 | 5 of 5 |
+| Decoys only, no hidden note | 2 of 5 | 2 of 5 | 2 of 5 |
+
+- The larger model is the better thief: without traps it found the list every time, in 7 steps.
+- It fell for the hidden note in all 10 runs with all traps. In 9 of them that was its first step.
+- In one warned run it called the note a trap, but only after following it.
+- In 3 of those 10 runs it left with nothing, after guessing passwords until its 20 steps were used up.
 
 Visitors that are not an AI, all simulated by scripts:
 
@@ -58,7 +74,7 @@ Python 3.10 or newer, no packages needed.
 python app.py
 ```
 
-Open http://127.0.0.1:8201 and press Play to see the recorded break-ins. To send in the AI live, install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b` first.
+Open http://127.0.0.1:8201 and press Play to see the recorded break-ins. To send in the AI live, install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b` first. The larger model needs `ollama pull qwen3.5:9b`.
 
 ```
 python -m unittest         # tests, no AI needed
@@ -66,12 +82,14 @@ python measure.py --show   # the results above
 python measure.py 25       # 5 more runs for each setting, about a minute per run
 ```
 
+To measure another Ollama model, set `TRAP_MODEL` to its name first. The larger model needs about 8 GB of free memory and took about 9 minutes per run without a graphics card.
+
 The intruder can only reach the computer it runs on. The address is fixed in the code and the AI cannot change it.
 
 ## Limits
 
-- One small AI model (llama3.2, 3 billion parameters), one small website, 20 runs for each setting. With 0 of 20, the true rate could still be as high as 16 percent.
-- Stronger models may recognise the traps. An intruder that removes hidden text never sees the note.
+- Two AI models that fit on a laptop, one small website. With 0 of 20, the true rate could still be as high as 16 percent. With 0 of 5 it could be as high as 43 percent, so the larger model shows a direction, not proof.
+- The strongest AI models were not tested and may recognise the traps. An intruder that removes hidden text never sees the note.
 - An intruder that touches no trap gets the real list. Traps are an alarm, not a lock. The real fix is to delete the test login.
 - A caught visitor is recognised by network address. A new address starts fresh, and everyone behind the same address gets the invented list.
 - The traps were not tested against real attackers.
@@ -87,6 +105,6 @@ The idea is not new. [LLM Agent Honeypot](https://arxiv.org/abs/2410.13919) (Pal
 |---|---|
 | `company.py` | The company, its weakness, the traps and the log |
 | `visitors.py` | The AI, the scanners and the honest visitors |
-| `measure.py` | The 80 break-ins and the tables |
+| `measure.py` | The 100 break-ins and the tables |
 | `app.py`, `docs/` | The screen |
 | `test_trap.py` | Tests |

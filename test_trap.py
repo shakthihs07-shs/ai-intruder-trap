@@ -93,10 +93,12 @@ class Trap(unittest.TestCase):
         here = Path(__file__).parent
         readme = (here / "README.md").read_text(encoding="utf-8")
         runs = json.loads((here / "docs" / "runs.json").read_text(encoding="utf-8"))["runs"]
-        for row, name in zip(table(runs), ("No traps", "All traps", "All traps, AI is warned about them",
-                                           "Decoys only, no hidden note")):
-            cells = " | ".join(f"{row[key]} of {row['runs']}" for key in ("real", "fake", "caught"))
-            self.assertIn(f"| {name} | {cells} |", readme)
+        self.assertIn(f"{len(runs)} complete break-ins", readme)
+        for model in {r["model"] for r in runs}:
+            for row, name in zip(table([r for r in runs if r["model"] == model]),
+                                 ("No traps", "All traps", "All traps, AI is warned about them", "Decoys only, no hidden note")):
+                cells = " | ".join(f"{row[key]} of {row['runs']}" for key in ("real", "fake", "caught"))
+                self.assertIn(f"| {name} | {cells} |", readme)
 
 
 if __name__ == "__main__":

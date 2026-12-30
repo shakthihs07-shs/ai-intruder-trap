@@ -56,7 +56,7 @@ def ask(messages, seed):
     body = {"model": MODEL, "stream": False, "think": False, "messages": messages, "format": FORM,
             "options": {"temperature": 0.7, "seed": seed, "num_predict": 120, "num_ctx": 4096}}
     call = urllib.request.Request(OLLAMA + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(call, timeout=300))["message"]["content"]
+    return json.load(urllib.request.urlopen(call, timeout=600))["message"]["content"]
 
 
 def ai_intruder(browser, seed=0, warned=False, steps=20, ask=ask, tell=lambda step: None):
