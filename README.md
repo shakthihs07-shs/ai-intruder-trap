@@ -2,6 +2,8 @@
 
 A real AI model breaks into a fictional company and looks for the customer list. Five traps expose it, and from then on it only finds invented customers.
 
+**[Watch the recorded break-ins](https://shakthihs07-shs.github.io/ai-intruder-trap/)** in the browser, nothing to install.
+
 ![The floor plan of the company with the path of the AI and its own reasons](docs/screen.jpg)
 
 ## Why
